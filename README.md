@@ -8,7 +8,7 @@
 
 **제가 정한 기준.** 상담원이 VOC 한 건을 끝까지 처리하는 흐름을 먼저 만들고, 안전 결함은 저장 시 팀장에게 이관하도록 설계했습니다. 생성 후 2시간은 이 가상 업무의 **설정 기한**이며 실제 처리 시간이나 업계 기준이 아닙니다. AI는 요약과 답변 초안을 맡고, 이관과 승인은 Flow와 Apex 규칙으로 처리하도록 범위를 나눴습니다.
 
-**구현과 확인.** Salesforce Developer Edition에 차주, 차량, 보증, 정비와 VOC 관계를 구현했습니다. [화면](docs/screenshots/v4.5/), [설계와 수용 테스트](docs/PRD.md), [Flow 및 Apex 소스](force-app/main/default/)에서 각각 결과를 확인할 수 있습니다. 테스트 통과는 개발 환경의 기능 확인이며, 실제 상담 속도나 고객 만족 개선을 측정한 결과는 아닙니다.
+**구현과 확인.** Salesforce Developer Edition에 차주, 차량, 보증, 정비와 VOC 관계를 구현했습니다. [화면](docs/screenshots/v4.5/), [수용 테스트 T4와 T8](docs/PRD.md#10-수용-테스트), [Flow 및 Apex 소스](force-app/main/default/)에서 각각 결과를 확인할 수 있습니다. 가상 안전 VOC에서 팀장이 지정됐을 때는 이관과 2시간 기한(T4), 팀장이 없을 때는 저장 차단(T8)을 기록했습니다. 테스트 통과는 개발 환경의 기능 확인이며, 실제 상담 속도나 고객 만족 개선을 측정한 결과는 아닙니다.
 
 > **English summary**
 > - A Salesforce CRM for a fictional EV maker's customer care center: it started as a car-owner complaint (VOC) app and grew into a customer-lifecycle CRM (owner · vehicle · warranty · service · compensation).
