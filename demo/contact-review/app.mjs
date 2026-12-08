@@ -64,6 +64,13 @@ function render() {
     ${sent ? `<div class="success"><b>${sent.date} 모의 안내 완료</b><p>${esc(sent.message)}</p><p>중복 안내가 차단되었습니다.</p></div>` : ''}
     <form id="send-form"><div class="field"><label for="notice-message">모의 안내 내용</label><textarea id="notice-message" maxlength="1000" required ${sent ? 'disabled' : ''} placeholder="가상 고객에게 안내할 상담 목적과 내용을 적어 주세요.">${esc(d.message)}</textarea></div><button type="submit" ${sendReasons.length ? 'disabled' : ''}>모의 안내 기록 저장</button>${sendReasons.length ? `<ul class="muted">${sendReasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}</form></section>
     <section class="panel"><h3>판단 이력 ${history.length}건</h3><p class="muted">저장 당시 고객 조건과 이유를 함께 보존합니다.</p>${history.length ? `<ol class="history">${history.map(h => `<li><b>${labels[h.kind]} / ${h.date}</b>${h.reviewDate ? `<p class="muted">재검토일 ${h.reviewDate}</p>` : ''}<p>${esc(h.reason)}</p><details><summary>당시 판단 근거 보기</summary><p class="muted">연락 ${consentLabels[h.snapshot.consent]}, 미해결 문의 ${h.snapshot.issues.filter(i => i.open).length}건</p>${h.snapshot.vehicles.map(v => `<p class="muted">${esc(v.model)} / ${esc(v.trigger)} ${esc(v.due)}</p>`).join('')}</details></li>`).join('')}</ol>` : '<p class="empty">첫 판단을 저장하면 이곳에서 다시 확인할 수 있습니다.</p>'}</section>`;
+  syncReviewDate(d.kind);
+}
+function syncReviewDate(kind) {
+  const hold = kind === 'hold';
+  $('#review-field').hidden = !hold;
+  $('#review-date').required = hold;
+  $('#review-date').disabled = !hold;
 }
 function nextDay(date, days = 1) { return new Date(Date.parse(date) + days * 86400000).toISOString().slice(0, 10); }
 $('#customers').addEventListener('click', e => {
@@ -78,7 +85,7 @@ $('#detail').addEventListener('change', e => {
     const d = draft(selected); d.consent = $('#consent').value;
     d.openIssueIds = [...document.querySelectorAll('[name=issue]:checked')].map(x => x.value);
   }
-  if (e.target.name === 'kind') { const hold = e.target.value === 'hold'; $('#review-field').hidden = !hold; $('#review-date').required = hold; }
+  if (e.target.name === 'kind') syncReviewDate(e.target.value);
 });
 $('#detail').addEventListener('submit', async e => {
   e.preventDefault(); capture(); const d = draft(selected);
